@@ -13,6 +13,7 @@ This repository provides Python utilities packaged as a **Databricks Asset Bundl
 6. [Local Development](#local-development)
 7. [CI/CD Pipeline](#cicd-pipeline)
 8. [Test Suite](#test-suite)
+9. [Claude Skills](#claude-skills)
 
 ---
 
@@ -227,3 +228,20 @@ These tests run `draw_sample` on a DataFrame of 1,000 rows.
 * **Distinct source rows:** The sample contains no duplicate IDs and only IDs from the source.
 * **Seed:** The same seed returns the same sample; different seeds return different samples.
 * **Small tables:** A target size not smaller than the table returns all rows.
+
+---
+
+## Claude Skills
+The sample size calculation and the sample drawing of this repository are also available as an agent skill for Claude. It is part of the plugin `kleinnconrad-statistical-modeling` in the repository [utilities.skills](https://github.com/kleinnconrad/utilities.skills):
+
+* [`drawing-samples-for-modeling`](https://github.com/kleinnconrad/utilities.skills/tree/main/plugins/kleinnconrad-statistical-modeling/skills/drawing-samples-for-modeling): sample size for a proportion, a model or a comparison of two groups, and reproducible random samples in pandas, Spark and SQL
+
+The plugin can be installed in two ways. Use only one of them, because both editions have the same name:
+
+* **Claude plugin directory:** open [kleinnconrad-statistical-modeling](https://claude.ai/customize/plugins/id/6b5ce2f2-50b6-41e7-9982-7ba6ff302286%40anthropic-plugin-directory?via=directory), sign in with a Claude account and select **Add**. This text edition contains no scripts.
+* **`marketplace.json` of the repository:** full edition with the Python scripts. Enter in a Claude Code session:
+
+```
+/plugin marketplace add kleinnconrad/utilities.skills
+/plugin install kleinnconrad-statistical-modeling@kleinnconrad
+```
