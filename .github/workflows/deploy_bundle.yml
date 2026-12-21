@@ -77,7 +77,7 @@ jobs:
 
       # Pinned to a commit; the action's VERSION file also pins the CLI version
       - name: Install Databricks CLI
-        uses: databricks/setup-cli@1bca69a5e7bb003a1e8185ee32366bf05d3acbad # v1.30.0
+        uses: databricks/setup-cli@f4149eb6f0fc4dea80433c0bbdc4b543dbcb9848 # v1.31.0
 
       - name: Validate Bundle
         run: databricks bundle validate
